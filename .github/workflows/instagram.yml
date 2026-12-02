@@ -4,16 +4,18 @@
 # seguir enseñandolas si Behold se cae o pausa la cuenta. Sin esto habria que
 # refrescarla a mano y acabaria enseñando fotos viejas.
 #
-# Gasta una consulta de Behold por ejecucion: 4 al mes, sobre un cupo de
-# 1.200. Si Behold responde con error, el script no toca la copia buena y
-# aqui no se hace commit: se vuelve a intentar la semana siguiente.
+# Gasta una consulta de Behold por ejecucion: unas 240 al mes, un 20% del
+# cupo de 1.200 del plan gratuito. Solo se sube algo cuando hay
+# publicaciones nuevas, asi que no genera despliegues de mas. Si Behold
+# responde con error, el script no toca la copia buena y aqui no se hace
+# commit: se reintenta a las tres horas.
 
 name: Copia del feed de Instagram
 
 on:
   schedule:
-    # Lunes a las 06:00 (hora peninsular en invierno)
-    - cron: "0 5 * * 1"
+    # Cada 3 horas, para que la copia no vaya por detras de Instagram
+    - cron: "0 */3 * * *"
   # Y tambien a mano desde la pestaña Actions
   workflow_dispatch:
 
